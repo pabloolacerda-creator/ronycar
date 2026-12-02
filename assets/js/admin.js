@@ -63,7 +63,7 @@ async function carregarLista() {
 function itemHtml(v) {
   const capa = coverPhoto(v.fotos);
   const foto = capa ? `<img class="item-foto" src="${capa.url}" alt="">` : '<div class="item-foto"></div>';
-  const vendido = v.status === 'Vendido';
+  const vendido = v.status !== 'Disponível'; // Vendido ou Indisponível
   return `<div class="item" data-id="${v.id}">
     ${foto}
     <div>
@@ -90,9 +90,9 @@ listaEl.addEventListener('click', (e) => {
 });
 
 async function alternarVendido(v) {
-  const novo = v.status === 'Vendido' ? 'Disponível' : 'Vendido';
+  const novo = v.status !== 'Disponível' ? 'Disponível' : 'Vendido';
   const mud = { status: novo, updated_at: new Date().toISOString() };
-  if (novo === 'Vendido') mud.destaque = null; // vendido sai do destaque
+  if (novo !== 'Disponível') mud.destaque = null; // vendido/indisponível sai do destaque
   const { error } = await supabase.from('veiculos').update(mud).eq('id', v.id);
   if (error) return alert('Erro ao atualizar status.');
   await carregarLista();
@@ -144,7 +144,7 @@ function construirForm(v = {}) {
       <option value="">Normal</option>
       ${POSICOES.map((p) => `<option value="${p}"${v.destaque === p ? ' selected' : ''}>${p}º</option>`).join('')}
     </select></label>
-    <label>Status<select name="status">${opcoes(['Disponível', 'Vendido'], v.status || 'Disponível')}</select></label>
+    <label>Status<select name="status">${opcoes(['Disponível', 'Indisponível', 'Vendido'], v.status || 'Disponível')}</select></label>
     <button class="btn" type="submit">Salvar e publicar</button>
   </form>`;
 
@@ -234,8 +234,8 @@ async function salvar(e) {
     status: f.status || 'Disponível',
     updated_at: new Date().toISOString(),
   };
-  // Vendido não fica em destaque.
-  const destaque = payload.status === 'Vendido' ? null : (f.destaque ? Number(f.destaque) : null);
+  // Vendido/Indisponível não fica em destaque.
+  const destaque = payload.status !== 'Disponível' ? null : (f.destaque ? Number(f.destaque) : null);
 
   const btn = e.target.querySelector('button[type="submit"]');
   btn.disabled = true;

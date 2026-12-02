@@ -58,8 +58,8 @@ function preencher(veiculo) {
   montarCarrossel(veiculo);
 
   const status = document.getElementById('status');
-  const vendido = veiculo.status === 'Vendido';
-  status.textContent = vendido ? 'Vendido' : 'Disponível';
+  const vendido = veiculo.status !== 'Disponível'; // Vendido ou Indisponível
+  status.textContent = veiculo.status || 'Disponível';
   status.classList.add(vendido ? 'badge-off' : 'badge-on');
 
   document.getElementById('titulo').textContent = veiculo.titulo;

@@ -438,3 +438,12 @@ h1, h2, h3 { text-wrap: balance; }
   .anuncio-desc { grid-column: 1; }
   .painel-grid { grid-template-columns: 1fr 1fr; align-items: start; }
 }
+
+/* Botão de WhatsApp fixo no rodapé (celular), na página do veículo */
+.btn-wpp-fixo {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 50; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.22);
+}
+.btn-wpp-fixo[hidden] { display: none; }
+@media (max-width: 899px) { .anuncio { padding-bottom: 88px; } }
+@media (min-width: 900px) { .btn-wpp-fixo { display: none; } }

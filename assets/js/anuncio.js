@@ -68,6 +68,18 @@ function preencher(veiculo) {
   document.getElementById('specs').innerHTML = renderSpecs(veiculo);
   document.getElementById('descricao').textContent = veiculo.descricao || 'Entre em contato para mais informações.';
   document.getElementById('wpp').href = buildWhatsappUrl(veiculo);
+  const fixo = document.getElementById('wpp-fixo');
+  if (fixo && !vendido) { fixo.href = buildWhatsappUrl(veiculo); fixo.hidden = false; }
+
+  // Dados do veículo pro pixel da Meta (ViewContent agora, Contact no clique do WhatsApp).
+  window.__veiculoPixel = {
+    content_ids: [String(veiculo.id)],
+    content_name: veiculo.titulo,
+    content_type: 'vehicle',
+    value: Number(veiculo.preco) || 0,
+    currency: 'BRL',
+  };
+  if (window.fbq) window.fbq('track', 'ViewContent', window.__veiculoPixel);
 
   conteudo.hidden = false;
 }

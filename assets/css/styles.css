@@ -156,6 +156,9 @@ h1, h2, h3 { text-wrap: balance; }
 .banner {
   background: var(--azul-marinho) url('../img/fachada.webp') 56% center/cover no-repeat;
 }
+@media (max-width: 640px) {
+  .banner { background-image: url('../img/fachada-celular.webp'); }
+}
 .banner-ov {
   background:
     linear-gradient(180deg, rgba(14,26,74,0) 55%, rgba(14,26,74,.55) 100%),

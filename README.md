@@ -92,5 +92,5 @@ tests/              testes unitários (node:test)
 
 - `assets/js/seo.js` monta título, descrição e dados de cada veículo; `assets/img/previa.jpg` é a imagem do link no WhatsApp.
 - `node scripts/gerar-sitemap.mjs` refaz o `sitemap.xml` com os veículos disponíveis. No repo publicado, `.github/workflows/sitemap.yml` faz isso todo dia às 6h de Cuiabá.
-- Itens 1 a 8 e 12 a 18: prontos no código, **ainda não publicados**. Falta medir a velocidade no PageSpeed depois de publicar.
+- Itens 1 a 8 e 12 a 18: publicados em 31/12/2026. Falta só medir a velocidade no PageSpeed (cota do dia esgotada).
 - Falta: Google Search Console, Bing Webmaster, IndexNow e Perfil da Empresa no Google. Falta também o endereço da rua.

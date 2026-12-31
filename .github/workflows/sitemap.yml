@@ -1,0 +1,28 @@
+# Todo dia às 6h de Cuiabá: atualiza o sitemap com o estoque e republica o site se mudou.
+name: Atualizar sitemap
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/gerar-sitemap.mjs
+      - name: Publicar se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- sitemap.xml && exit 0
+          git config user.name "sitemap"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza sitemap com o estoque" sitemap.xml
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

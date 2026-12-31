@@ -53,14 +53,14 @@ export function renderSpecs(veiculo) {
     .join('');
 }
 
-export function renderCarousel(fotos) {
+export function renderCarousel(fotos, titulo = 'Veículo') {
   const ordenadas = sortPhotos(fotos);
   if (!ordenadas.length) {
     return `<div class="carrossel"><div class="placeholder">sem foto</div></div>`;
   }
 
   const slides = ordenadas
-    .map((f, i) => `<img class="slide" data-i="${i}" src="${esc(f.url)}" alt="" loading="lazy">`)
+    .map((f, i) => `<img class="slide" data-i="${i}" src="${esc(f.url)}" alt="${esc(titulo)}, foto ${i + 1}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`)
     .join('');
   const bolinhas = ordenadas
     .map((_, i) => `<span class="bolinha${i === 0 ? ' ativa' : ''}" data-i="${i}"></span>`)

@@ -87,3 +87,10 @@ tests/              testes unitários (node:test)
 - Fotos comprimidas no cliente (máx. 1600px, JPEG) antes do upload.
 - Vitrine ordenada por mais recentes primeiro.
 - WhatsApp: `5565999767262`, mensagem já montada com o nome do veículo.
+
+## Busca no Google e prévia do link (checklist do site, 31/12/2026)
+
+- `assets/js/seo.js` monta título, descrição e dados de cada veículo; `assets/img/previa.jpg` é a imagem do link no WhatsApp.
+- `node scripts/gerar-sitemap.mjs` refaz o `sitemap.xml` com os veículos disponíveis. No repo publicado, `.github/workflows/sitemap.yml` faz isso todo dia às 6h de Cuiabá.
+- Itens 1 a 8 e 12 a 18: prontos no código, **ainda não publicados**. Falta medir a velocidade no PageSpeed depois de publicar.
+- Falta: Google Search Console, Bing Webmaster, IndexNow e Perfil da Empresa no Google. Falta também o endereço da rua.

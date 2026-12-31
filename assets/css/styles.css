@@ -154,7 +154,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ===== Banner da fachada ===== */
 .banner {
-  background: var(--azul-marinho) url('../img/fachada.jpg?v=2') 56% center/cover no-repeat;
+  background: var(--azul-marinho) url('../img/fachada.webp') 56% center/cover no-repeat;
 }
 .banner-ov {
   background:

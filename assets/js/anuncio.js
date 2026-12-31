@@ -6,6 +6,7 @@ import { renderSpecs, renderCarousel } from './render.js';
 import { nextIndex, prevIndex } from './carousel.js';
 import { buildWhatsappUrl } from './whatsapp.js';
 import { formatPrice } from './format.js';
+import { aplicarSeo, esconderDaBusca } from './seo.js';
 
 const erro = document.getElementById('erro');
 const conteudo = document.getElementById('conteudo');
@@ -17,7 +18,7 @@ function mostrarErro(msg) {
 
 function montarCarrossel(veiculo) {
   const box = document.getElementById('carrossel');
-  box.innerHTML = renderCarousel(veiculo.fotos);
+  box.innerHTML = renderCarousel(veiculo.fotos, veiculo.titulo);
 
   const slidesEl = box.querySelector('.slides');
   if (!slidesEl) return; // sem fotos (placeholder)
@@ -54,7 +55,7 @@ function montarCarrossel(veiculo) {
 }
 
 function preencher(veiculo) {
-  document.title = `${veiculo.titulo} — Ronycar Automóveis`;
+  aplicarSeo(veiculo);
   montarCarrossel(veiculo);
 
   const status = document.getElementById('status');
@@ -86,9 +87,11 @@ function preencher(veiculo) {
 
 async function iniciar() {
   const id = new URLSearchParams(location.search).get('id');
+  if (!id) esconderDaBusca();
   if (!id) return mostrarErro('Veículo não informado.');
   try {
     const veiculo = await getVeiculo(supabase, id);
+    if (!veiculo) esconderDaBusca();
     if (!veiculo) return mostrarErro('Veículo não encontrado. Ele pode ter sido vendido.');
     preencher(veiculo);
   } catch (err) {
